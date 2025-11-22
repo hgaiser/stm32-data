@@ -13,7 +13,7 @@ impl Registers {
     pub fn parse() -> Result<Self, anyhow::Error> {
         let mut registers = HashMap::new();
 
-        for f in glob::glob("data/registers/*")? {
+        for f in glob::glob("data/registers/*.yaml")? {
             let f = f?;
             let ff = f
                 .file_name()

@@ -147,7 +147,9 @@ static NOPELIST: RegexSet = RegexSet::new(&[
     "STM32G41[14].*",
     "STM32G4.*xZ",
     "STM32WB0.*",
-    "STM32WL3.*",
+    "STM32WL30.*",
+    "STM32WL31.*",
+    "STM32WL32.*",
     // Does not exist in ST website. No datasheet, no RM.
     "STM32GBK.*",
     "STM32L485.*",
