@@ -1,0 +1,253 @@
+block/LCSC:
+  description: LCSC
+  items:
+    - name: CR0
+      description: CR0
+      byte_offset: 0x0
+      fieldset: CR0
+    - name: CR1
+      description: CR1
+      byte_offset: 0x4
+      fieldset: CR1
+    - name: CR2
+      description: CR2
+      byte_offset: 0x8
+      fieldset: CR2
+    - name: PULSE_CR
+      description: PULSE_CR
+      byte_offset: 0xC
+      fieldset: PULSE_CR
+    - name: ENR
+      description: ENR
+      byte_offset: 0x10
+      fieldset: ENR
+    - name: WHEEL_SR
+      description: WHEEL_SR
+      byte_offset: 0x14
+      fieldset: WHEEL_SR
+    - name: CONFR
+      description: CONFR
+      byte_offset: 0x18
+      fieldset: CONFR
+    - name: COMP_CTN
+      description: COMP_CTN
+      byte_offset: 0x1C
+      fieldset: COMP_CTN
+    - name: SR
+      description: SR
+      byte_offset: 0x20
+      fieldset: SR
+    - name: STAT
+      description: STAT
+      byte_offset: 0x24
+      fieldset: STAT
+    - name: TST_CFG
+      description: TST_CFG
+      byte_offset: 0x28
+      fieldset: TST_CFG
+    - name: ANATST_CFG
+      description: ANATST_CFG
+      byte_offset: 0x2C
+      fieldset: ANATST_CFG
+    - name: VER
+      description: VER
+      byte_offset: 0x40
+      fieldset: VER
+    - name: ISR
+      description: ISR
+      byte_offset: 0x44
+      fieldset: ISR
+
+fieldset/CR0:
+  description: CR0
+  fields:
+    - name: TMEAS
+      bit_offset: 0
+      bit_size: 14
+    - name: TCAP
+      bit_offset: 16
+      bit_size: 6
+    - name: TICAP
+      bit_offset: 24
+      bit_size: 3
+
+fieldset/CR1:
+  description: CR1
+  fields:
+    - name: LCAB_DAMP_THRES
+      bit_offset: 0
+      bit_size: 8
+    - name: TREC_VCM
+      bit_offset: 10
+      bit_size: 9
+    - name: TSTART_VCM
+      bit_offset: 20
+      bit_size: 11
+
+fieldset/CR2:
+  description: CR2
+  fields:
+    - name: TAMP_PSC
+      bit_offset: 0
+      bit_size: 8
+    - name: LCT_DAMP_THRES
+      bit_offset: 8
+      bit_size: 8
+
+fieldset/PULSE_CR:
+  description: PULSE_CR
+  fields:
+    - name: LCAB_PULSE_WIDTH
+      bit_offset: 0
+      bit_size: 4
+    - name: LCT_PULSE_WIDTH
+      bit_offset: 8
+      bit_size: 4
+
+fieldset/ENR:
+  description: ENR
+  fields:
+    - name: CLKWISE_IE
+      bit_offset: 0
+      bit_size: 1
+    - name: ACLKWISE_IE
+      bit_offset: 1
+      bit_size: 1
+    - name: TAMP_IE
+      bit_offset: 2
+      bit_size: 1
+    - name: CNT_OFB_WKP_IE
+      bit_offset: 3
+      bit_size: 1
+    - name: LCSC_EN
+      bit_offset: 31
+      bit_size: 1
+
+fieldset/WHEEL_SR:
+  description: WHEEL_SR
+  fields:
+    - name: CLKWISE
+      bit_offset: 0
+      bit_size: 16
+    - name: ACLKWISE
+      bit_offset: 16
+      bit_size: 16
+
+fieldset/CONFR:
+  description: CONFR
+  fields:
+    - name: CLKWISE_THRES
+      bit_offset: 0
+      bit_size: 16
+    - name: ACLKWISE_THRES
+      bit_offset: 16
+      bit_size: 16
+
+fieldset/COMP_CTN:
+  description: COMP_CTN
+  fields:
+    - name: CMP_LCA_CNT
+      bit_offset: 0
+      bit_size: 8
+    - name: CMP_LCB_CNT
+      bit_offset: 10
+      bit_size: 8
+    - name: CMP_LCT_CNT
+      bit_offset: 20
+      bit_size: 8
+
+fieldset/SR:
+  description: SR
+  fields:
+    - name: CLKWISE_STATE
+      bit_offset: 0
+      bit_size: 2
+    - name: ACLKWISE_STATE
+      bit_offset: 2
+      bit_size: 2
+    - name: LAST_DIR
+      bit_offset: 4
+      bit_size: 2
+
+fieldset/STAT:
+  description: STAT
+  fields:
+    - name: MIN_LCAB_CNT
+      bit_offset: 0
+      bit_size: 8
+    - name: MAX_LCAB_CNT
+      bit_offset: 8
+      bit_size: 8
+    - name: MIN_LCAB_CNT_BOUND
+      bit_offset: 16
+      bit_size: 8
+    - name: MAX_LCAB_CNT_BOUND
+      bit_offset: 24
+      bit_size: 8
+
+fieldset/TST_CFG:
+  description: TST_CFG
+  fields:
+    - name: TST_EN
+      bit_offset: 0
+      bit_size: 1
+    - name: TST_CFG
+      bit_offset: 1
+      bit_size: 3
+
+fieldset/ANATST_CFG:
+  description: ANATST_CFG
+  fields:
+    - name: VCMBUFF_ENOUT_SEL
+      bit_offset: 0
+      bit_size: 1
+    - name: VCMBUFF_ENOUT
+      bit_offset: 1
+      bit_size: 1
+    - name: VCMBUFF_PWDN_SEL
+      bit_offset: 2
+      bit_size: 1
+    - name: VCMBUFF_PWDN
+      bit_offset: 3
+      bit_size: 1
+    - name: COMP_PWDN_SEL
+      bit_offset: 4
+      bit_size: 1
+    - name: COMP_PWDN
+      bit_offset: 5
+      bit_size: 1
+    - name: DAC_PWDN_SEL
+      bit_offset: 6
+      bit_size: 1
+    - name: DAC_PWDN
+      bit_offset: 7
+      bit_size: 1
+
+fieldset/VER:
+  description: VER
+  fields:
+    - name: REV
+      bit_offset: 4
+      bit_size: 4
+    - name: VER
+      bit_offset: 8
+      bit_size: 4
+    - name: PROD
+      bit_offset: 12
+      bit_size: 4
+
+fieldset/ISR:
+  description: ISR
+  fields:
+    - name: CLKWISE_F
+      bit_offset: 0
+      bit_size: 1
+    - name: ACLKWISE_F
+      bit_offset: 1
+      bit_size: 1
+    - name: TAMP_F
+      bit_offset: 2
+      bit_size: 1
+    - name: CNT_OFB_F
+      bit_offset: 3
+      bit_size: 1

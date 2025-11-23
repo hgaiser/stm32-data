@@ -1,0 +1,3 @@
+block/STATUS:
+  description: Status registers
+  items: []

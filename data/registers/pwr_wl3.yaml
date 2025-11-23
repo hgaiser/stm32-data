@@ -1,0 +1,574 @@
+block/PWR:
+  description: Power Controller
+  items:
+    - name: CR1
+      description: Control Register 1
+      byte_offset: 0x0
+      fieldset: CR1
+    - name: CR2
+      description: Control Register 2
+      byte_offset: 0x4
+      fieldset: CR2
+    - name: IEWU
+      description: External Wakeup Unit Register
+      byte_offset: 0x8
+      fieldset: IEWU
+    - name: IWUP
+      description: Wakeup Register
+      byte_offset: 0xC
+      fieldset: IWUP
+    - name: IWUF
+      description: Wakeup Flag Register
+      byte_offset: 0x10
+      fieldset: IWUF
+    - name: SR2
+      description: Status Register 2
+      byte_offset: 0x14
+      fieldset: SR2
+    - name: CR5
+      description: Control Register 5
+      byte_offset: 0x1C
+      fieldset: CR5
+    - name: PUCRA
+      description: Power Control Register A
+      byte_offset: 0x20
+      fieldset: PUCRA
+    - name: PDCRA
+      description: Power Down Control Register A
+      byte_offset: 0x24
+      fieldset: PDCRA
+    - name: PUCRB
+      description: Power Control Register B
+      byte_offset: 0x28
+      fieldset: PUCRB
+    - name: PDCRB
+      description: Power Down Control Register B
+      byte_offset: 0x2C
+      fieldset: PDCRB
+    - name: EWUA
+      description: External Wakeup A
+      byte_offset: 0x30
+      fieldset: EWUA
+    - name: WUPA
+      description: Wakeup A
+      byte_offset: 0x34
+      fieldset: WUPA
+    - name: WUFA
+      description: Wakeup Flag A
+      byte_offset: 0x38
+      fieldset: WUFA
+    - name: EWUB
+      description: External Wakeup B
+      byte_offset: 0x40
+      fieldset: EWUB
+    - name: WUPB
+      description: Wakeup B
+      byte_offset: 0x44
+      fieldset: WUPB
+    - name: WUFB
+      description: Wakeup Flag B
+      byte_offset: 0x48
+      fieldset: WUFB
+    - name: SDWN_WUEN
+      description: Shutdown Wakeup Enable
+      byte_offset: 0x4C
+      fieldset: SDWN_WUEN
+    - name: SDWN_WUPOL
+      description: Shutdown Wakeup Polarity
+      byte_offset: 0x50
+      fieldset: SDWN_WUPOL
+    - name: SDWN_WUF
+      description: Shutdown Wakeup Flag
+      byte_offset: 0x54
+      fieldset: SDWN_WUF
+    - name: BOF_TUNE
+      description: BOF Tuning
+      byte_offset: 0x58
+      fieldset: BOF_TUNE
+    - name: DBGR
+      description: Debug Register
+      byte_offset: 0x84
+      fieldset: DBGR
+    - name: EXTSRR
+      description: External SRAM Retention Register
+      byte_offset: 0x88
+      fieldset: EXTSRR
+    - name: DBGSMPS
+      description: Debug SMPS Register
+      byte_offset: 0x8C
+      fieldset: DBGSMPS
+    - name: TRIMR
+      description: Trim Register
+      byte_offset: 0x90
+      fieldset: TRIMR
+    - name: ENGTRIM
+      description: Engine Trim Register
+      byte_offset: 0x94
+      fieldset: ENGTRIM
+    - name: DBG_STATUS_REG1
+      description: Debug Status Register 1
+      byte_offset: 0x98
+      fieldset: DBG_STATUS_REG1
+    - name: DBG_STATUS_REG2
+      description: Debug Status Register 2
+      byte_offset: 0x9C
+      fieldset: DBG_STATUS_REG2
+    - name: ENGTRIM2
+      description: Engine Trim Register 2
+      byte_offset: 0xA0
+      fieldset: ENGTRIM2
+
+fieldset/CR1:
+  description: Control Register 1
+  fields:
+  - name: LPMS
+    bit_offset: 0
+    bit_size: 1
+  - name: ENSDNBOR
+    bit_offset: 1
+    bit_size: 1
+  - name: IBIAS_RUN_AUTO
+    bit_offset: 2
+    bit_size: 1
+  - name: IBIAS_RUN_STATE
+    bit_offset: 3
+    bit_size: 1
+  - name: APC
+    bit_offset: 4
+    bit_size: 1
+  - name: ENBORH
+    bit_offset: 5
+    bit_size: 1
+  - name: SELBORH
+    bit_offset: 6
+    bit_size: 2
+  - name: ENBORL
+    bit_offset: 8
+    bit_size: 1
+
+fieldset/CR2:
+  description: Control Register 2
+  fields:
+  - name: PVDE
+    bit_offset: 0
+    bit_size: 1
+  - name: PVDLS
+    bit_offset: 1
+    bit_size: 3
+  - name: DBGRET
+    bit_offset: 4
+    bit_size: 1
+  - name: RAMRET1
+    bit_offset: 5
+    bit_size: 1
+  - name: LPREG_FORCE_VH
+    bit_offset: 6
+    bit_size: 1
+  - name: LPREG_VH_STATUS
+    bit_offset: 7
+    bit_size: 1
+  - name: GPIORET
+    bit_offset: 8
+    bit_size: 1
+  - name: ENTS
+    bit_offset: 9
+    bit_size: 1
+  - name: RFREGEN
+    bit_offset: 10
+    bit_size: 1
+  - name: RFREGCEXT
+    bit_offset: 11
+    bit_size: 1
+  - name: RFREGBYP
+    bit_offset: 12
+    bit_size: 1
+  - name: RFREGRDY
+    bit_offset: 13
+    bit_size: 1
+  - name: RFREGON_STATUS
+    bit_offset: 14
+    bit_size: 1
+
+fieldset/IEWU:
+  description: External Wakeup Unit Register
+  fields:
+  - name: EIWL0
+    bit_offset: 0
+    bit_size: 1
+  - name: EIWL1
+    bit_offset: 1
+    bit_size: 1
+  - name: EIWL2
+    bit_offset: 2
+    bit_size: 1
+  - name: EIWL3
+    bit_offset: 3
+    bit_size: 1
+  - name: EIWL4
+    bit_offset: 4
+    bit_size: 1
+  - name: EWMRSUBG
+    bit_offset: 8
+    bit_size: 1
+  - name: EWMRSUBGHCPU
+    bit_offset: 9
+    bit_size: 1
+  - name: EWLPAWUR
+    bit_offset: 10
+    bit_size: 1
+
+fieldset/IWUP:
+  description: Wakeup Register
+  fields:
+  - name: IWUP0
+    bit_offset: 0
+    bit_size: 1
+  - name: IWUP1
+    bit_offset: 1
+    bit_size: 1
+  - name: IWUP2
+    bit_offset: 2
+    bit_size: 1
+  - name: IWUP3
+    bit_offset: 3
+    bit_size: 1
+  - name: IWUP4
+    bit_offset: 4
+    bit_size: 1
+  - name: WMRSUBGHP
+    bit_offset: 8
+    bit_size: 1
+  - name: WMRSUBGHCPUP
+    bit_offset: 9
+    bit_size: 1
+  - name: WLPAWURP
+    bit_offset: 10
+    bit_size: 1
+
+fieldset/IWUF:
+  description: Wakeup Flag Register
+  fields:
+  - name: IWUF0
+    bit_offset: 0
+    bit_size: 1
+  - name: IWUF1
+    bit_offset: 1
+    bit_size: 1
+  - name: IWUF2
+    bit_offset: 2
+    bit_size: 1
+  - name: IWUF3
+    bit_offset: 3
+    bit_size: 1
+  - name: IWUF4
+    bit_offset: 4
+    bit_size: 1
+  - name: WMRSUBGF
+    bit_offset: 8
+    bit_size: 1
+  - name: WMRSUBGHCPUF
+    bit_offset: 9
+    bit_size: 1
+  - name: WLPAWURF
+    bit_offset: 10
+    bit_size: 1
+
+fieldset/SR2:
+  description: Status Register 2
+  fields:
+  - name: SMPSBYPR
+    bit_offset: 0
+    bit_size: 1
+  - name: SMPSENR
+    bit_offset: 1
+    bit_size: 1
+  - name: SMPSRDY
+    bit_offset: 2
+    bit_size: 1
+  - name: IOBOOTVAL2
+    bit_offset: 4
+    bit_size: 4
+  - name: REGLPS
+    bit_offset: 8
+    bit_size: 1
+  - name: REGMS
+    bit_offset: 9
+    bit_size: 1
+  - name: PVDO
+    bit_offset: 11
+    bit_size: 1
+  - name: IOBOOTVAL
+    bit_offset: 12
+    bit_size: 4
+
+fieldset/CR5:
+  description: Control Register 5
+  fields:
+  - name: SMPSLVL
+    bit_offset: 0
+    bit_size: 4
+  - name: SMPSBOMSEL
+    bit_offset: 4
+    bit_size: 2
+  - name: SMPS_BOF_STATIC
+    bit_offset: 6
+    bit_size: 1
+  - name: NOSMPS_BOF
+    bit_offset: 7
+    bit_size: 1
+  - name: SMPSLPOPEN
+    bit_offset: 8
+    bit_size: 1
+  - name: SMPSFBYP
+    bit_offset: 9
+    bit_size: 1
+  - name: NOSMPS
+    bit_offset: 10
+    bit_size: 1
+  - name: SMPS_ENA_DCM
+    bit_offset: 11
+    bit_size: 1
+  - name: CLKDETR_DISABLE
+    bit_offset: 12
+    bit_size: 1
+  - name: SMPS_PRECH_CUR_SEL
+    bit_offset: 13
+    bit_size: 2
+  - name: SMPS_BOF_DYN
+    bit_offset: 15
+    bit_size: 1
+
+fieldset/PUCRA:
+  description: Power Control Register A
+  fields:
+  - name: PU
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/PDCRA:
+  description: Power Down Control Register A
+  fields:
+  - name: PD
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/PUCRB:
+  description: Power Control Register B
+  fields:
+  - name: PU
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/PDCRB:
+  description: Power Down Control Register B
+  fields:
+  - name: PD
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/EWUA:
+  description: External Wakeup A
+  fields:
+  - name: EWU
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/WUPA:
+  description: Wakeup A
+  fields:
+  - name: WUP
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/WUFA:
+  description: Wakeup Flag A
+  fields:
+  - name: WUF
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/EWUB:
+  description: External Wakeup B
+  fields:
+  - name: EWU
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/WUPB:
+  description: Wakeup B
+  fields:
+  - name: WUP
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/WUFB:
+  description: Wakeup Flag B
+  fields:
+  - name: WUF
+    bit_offset: 0
+    bit_size: 16
+
+fieldset/SDWN_WUEN:
+  description: Shutdown Wakeup Enable
+  fields:
+  - name: WUEN
+    bit_offset: 0
+    bit_size: 1
+
+fieldset/SDWN_WUPOL:
+  description: Shutdown Wakeup Polarity
+  fields:
+  - name: WUPOL
+    bit_offset: 0
+    bit_size: 1
+
+fieldset/SDWN_WUF:
+  description: Shutdown Wakeup Flag
+  fields:
+  - name: WUF
+    bit_offset: 0
+    bit_size: 1
+
+fieldset/BOF_TUNE:
+  description: BOF Tuning
+  fields:
+  - name: BOF_TUNE
+    bit_offset: 0
+    bit_size: 4
+
+fieldset/DBGR:
+  description: Debug Register
+  fields:
+  - name: DEEPSTOP2
+    bit_offset: 0
+    bit_size: 1
+  - name: SMPSFRDY
+    bit_offset: 7
+    bit_size: 1
+  - name: KELVIN_TEST
+    bit_offset: 8
+    bit_size: 3
+  - name: DIS_PRECH
+    bit_offset: 13
+    bit_size: 3
+
+fieldset/EXTSRR:
+  description: External SRAM Retention Register
+  fields:
+  - name: DEEPSTOPF
+    bit_offset: 9
+    bit_size: 1
+  - name: RFPHASEF
+    bit_offset: 10
+    bit_size: 1
+
+fieldset/DBGSMPS:
+  description: Debug SMPS Register
+  fields:
+  - name: TESTDIG
+    bit_offset: 0
+    bit_size: 4
+  - name: TESTKEL
+    bit_offset: 4
+    bit_size: 2
+  - name: HOT_STUP
+    bit_offset: 6
+    bit_size: 1
+  - name: NO_STUP
+    bit_offset: 7
+    bit_size: 1
+  - name: TESTILIM
+    bit_offset: 8
+    bit_size: 1
+  - name: CTLRES_RAMP
+    bit_offset: 9
+    bit_size: 1
+  - name: DIS_BIG_MOS
+    bit_offset: 10
+    bit_size: 1
+  - name: TEST_OL
+    bit_offset: 11
+    bit_size: 1
+  - name: DIS_ILIM
+    bit_offset: 12
+    bit_size: 1
+  - name: ILIM_BOOST
+    bit_offset: 13
+    bit_size: 1
+  - name: BOF_CUR_SEL
+    bit_offset: 14
+    bit_size: 2
+
+fieldset/TRIMR:
+  description: Trim Register
+  fields:
+  - name: RFD_REG_TRIM
+    bit_offset: 0
+    bit_size: 3
+  - name: SPARE
+    bit_offset: 3
+    bit_size: 1
+  - name: TRIM_MR
+    bit_offset: 4
+    bit_size: 4
+  - name: SMPS_TRIM
+    bit_offset: 8
+    bit_size: 3
+  - name: BOF_TRIM
+    bit_offset: 11
+    bit_size: 3
+
+fieldset/ENGTRIM:
+  description: Engine Trim Register
+  fields:
+  - name: TRIMRFDREGEN
+    bit_offset: 0
+    bit_size: 1
+  - name: TRIM_RFDREG
+    bit_offset: 1
+    bit_size: 3
+  - name: SPARE
+    bit_offset: 4
+    bit_size: 1
+  - name: TRIMMREN
+    bit_offset: 5
+    bit_size: 1
+  - name: TRIM_MR
+    bit_offset: 6
+    bit_size: 4
+  - name: SMPSTRIMEN
+    bit_offset: 10
+    bit_size: 1
+  - name: SMPS_TRIM
+    bit_offset: 11
+    bit_size: 3
+
+fieldset/DBG_STATUS_REG1:
+  description: Debug Status Register 1
+  fields:
+  - name: SMPS_FSM_STATE
+    bit_offset: 0
+    bit_size: 3
+  - name: FLASH_FSM_STATE
+    bit_offset: 8
+    bit_size: 3
+
+fieldset/DBG_STATUS_REG2:
+  description: Debug Status Register 2
+  fields:
+  - name: PMU_FSM_STATE
+    bit_offset: 0
+    bit_size: 4
+  - name: RAM_FSM_STATE
+    bit_offset: 8
+    bit_size: 2
+
+fieldset/ENGTRIM2:
+  description: Engine Trim Register 2
+  fields:
+  - name: BOFTRIMEN
+    bit_offset: 0
+    bit_size: 1
+  - name: BOF_TRIM
+    bit_offset: 1
+    bit_size: 3

@@ -1,0 +1,98 @@
+block/DAC:
+  description: Digital-to-analog converter
+  items:
+  - name: CR
+    description: Control register
+    byte_offset: 0
+    fieldset: CR
+  - name: SWTRIGR
+    description: Software trigger register
+    byte_offset: 4
+    fieldset: SWTRIGR
+  - name: DHR
+    description: Data holding register
+    byte_offset: 16
+    fieldset: DHR
+  - name: DOR
+    description: Data output register
+    byte_offset: 44
+    fieldset: DOR
+  - name: SR
+    description: Status register
+    byte_offset: 52
+    fieldset: SR
+fieldset/CR:
+  description: Control register
+  fields:
+  - name: EN
+    description: DAC channel enable
+    bit_offset: 0
+    bit_size: 1
+  - name: BON
+    description: DAC channel output buffer enable
+    bit_offset: 1
+    bit_size: 1
+  - name: TEN
+    description: DAC channel trigger enable
+    bit_offset: 2
+    bit_size: 1
+  - name: TSEL
+    description: DAC channel trigger selection
+    bit_offset: 3
+    bit_size: 3
+  - name: WAVE
+    description: DAC channel noise/triangle wave generation enable
+    bit_offset: 6
+    bit_size: 2
+  - name: MAMP
+    description: DAC channel mask amplitude selector
+    bit_offset: 8
+    bit_size: 4
+  - name: DMAEN
+    description: DAC channel DMA enable
+    bit_offset: 12
+    bit_size: 1
+  - name: DMAUDRIE
+    description: DAC channel DMA Underrun Interrupt enable
+    bit_offset: 13
+    bit_size: 1
+  - name: CMPEN
+    description: DAC channel output to COMP INMINUS enable
+    bit_offset: 14
+    bit_size: 1
+  - name: VCMEN
+    description: DAC channel output to VCM BUFFER enable
+    bit_offset: 15
+    bit_size: 1
+  - name: VCMON
+    description: VCMBUFF power-up
+    bit_offset: 16
+    bit_size: 1
+fieldset/SWTRIGR:
+  description: Software trigger register
+  fields:
+  - name: SWTRIG
+    description: DAC channel software trigger
+    bit_offset: 0
+    bit_size: 1
+fieldset/DHR:
+  description: Data holding register
+  fields:
+  - name: DHR
+    description: DAC channel 6-bit data
+    bit_offset: 0
+    bit_size: 6
+fieldset/DOR:
+  description: Data output register
+  fields:
+  - name: DOR
+    description: DAC channel data output
+    bit_offset: 0
+    bit_size: 6
+fieldset/SR:
+  description: Status register
+  fields:
+  - name: DMAUDR
+    description: DAC channel DMA underrun flag
+    bit_offset: 13
+    bit_size: 1

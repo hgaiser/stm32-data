@@ -111,6 +111,15 @@ impl Gen {
         let data = generate::render(&ir, &gen_opts()).unwrap().to_string();
         let data = data.replace("] ", "]\n");
 
+        // Fixes for newer rust versions
+        let data = data.replace("extern \"C\" {", "unsafe extern \"C\" {");
+
+        let re_no_mangle = Regex::new(r"#\s*\[\s*no_mangle\s*\]").unwrap();
+        let data = re_no_mangle.replace_all(&data, "#[unsafe(no_mangle)]").to_string();
+
+        let re_link_section = Regex::new(r"#\s*\[\s*link_section\s*=\s*(.*)\s*\]").unwrap();
+        let data = re_link_section.replace_all(&data, "#[unsafe(link_section = $1)]").to_string();
+
         // Remove inner attributes like #![no_std]
         let data = Regex::new("# *! *\\[.*\\]").unwrap().replace_all(&data, "");
 

@@ -1,0 +1,17 @@
+block/DMAMUX:
+  description: DMA request multiplexer
+  items:
+  - name: CCR
+    description: DMA Multiplexer Channel x Control register
+    array:
+      len: 8
+      stride: 4
+    byte_offset: 0
+    fieldset: CCR
+fieldset/CCR:
+  description: DMA Multiplexer Channel x Control register
+  fields:
+  - name: DMAREQ_ID
+    description: DMA request identification
+    bit_offset: 0
+    bit_size: 5

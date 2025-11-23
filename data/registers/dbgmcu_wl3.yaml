@@ -1,0 +1,56 @@
+block/DBGMCU:
+  description: Microcontroller Debug Unit
+  items:
+  - name: CR
+    description: Configuration Register
+    byte_offset: 0
+    fieldset: CR
+  - name: APB0_FZ
+    description: APB0 Peripheral Freeze Register
+    byte_offset: 4
+    fieldset: APB0_FZ
+  - name: APB1_FZ
+    description: APB1 Peripheral Freeze Register
+    byte_offset: 8
+    fieldset: APB1_FZ
+fieldset/CR:
+  description: Configuration Register
+  fields:
+  - name: DBG_SLEEP
+    description: Allow debug in SLEEP mode
+    bit_offset: 0
+    bit_size: 1
+  - name: DBG_STOP
+    description: Allow debug in STOP mode
+    bit_offset: 1
+    bit_size: 1
+fieldset/APB0_FZ:
+  description: APB0 Peripheral Freeze Register
+  fields:
+  - name: DBG_TIM2_STOP
+    description: TIM2 stop in debug
+    bit_offset: 0
+    bit_size: 1
+  - name: DBG_TIM16_STOP
+    description: TIM16 stop in debug
+    bit_offset: 1
+    bit_size: 1
+  - name: DBG_RTC_STOP
+    description: RTC stop in debug
+    bit_offset: 12
+    bit_size: 1
+  - name: DBG_IWDG_STOP
+    description: IWDG stop in debug
+    bit_offset: 14
+    bit_size: 1
+fieldset/APB1_FZ:
+  description: APB1 Peripheral Freeze Register
+  fields:
+  - name: DBG_I2C1_STOP
+    description: I2C1 stop in debug
+    bit_offset: 21
+    bit_size: 1
+  - name: DBG_I2C2_STOP
+    description: I2C2 stop in debug
+    bit_offset: 23
+    bit_size: 1

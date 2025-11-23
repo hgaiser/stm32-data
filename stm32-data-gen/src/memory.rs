@@ -392,6 +392,8 @@ static MEMS: RegexMap<&[&[Mem]]> = RegexMap::new(&[
     ("STM32WL[5E]..8",               &[mem!(BANK_1 { 0x08000000 64 },  SRAM1 { 0x20000000 10 }, SRAM2 { 0x20002800 10 })]),
     ("STM32WL[5E]..B",               &[mem!(BANK_1 { 0x08000000 128 }, SRAM1 { 0x20000000 24 }, SRAM2 { 0x20006000 24 })]),
     ("STM32WL[5E]..C",               &[mem!(BANK_1 { 0x08000000 256 }, SRAM1 { 0x20000000 32 }, SRAM2 { 0x20008000 32 })]),
+    ("STM32WL33..",                  &[mem!(BANK_1 { 0x10040000 256 }, SRAM0 { 0x20000030 16336 bytes }, SRAM1 { 0x20004000 16 })]),
+    ("STM32WL3...",                  &[mem!(BANK_1 { 0x10040000 256 }, SRAM0 { 0x20000030 16336 bytes })]),
 ]);
 
 struct FlashInfo {

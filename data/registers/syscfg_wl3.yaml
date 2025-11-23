@@ -1,0 +1,116 @@
+block/SYSCFG:
+  description: System Configuration Controller
+  items:
+    - name: DIE_ID
+      description: Device ID
+      byte_offset: 0x00
+      fieldset: DIE_ID
+    - name: JTAG_ID
+      description: JTAG ID
+      byte_offset: 0x04
+      fieldset: JTAG_ID
+    - name: I2C_FMP_CTRL
+      description: I2C Fast Mode Plus Control
+      byte_offset: 0x08
+      fieldset: I2C_FMP_CTRL
+    - name: SR1
+      description: Status Register 1
+      byte_offset: 0x40
+      fieldset: SR1
+    - name: IO_DTR
+      description: IO Detection Type Register
+      byte_offset: 0x0C
+      fieldset: IO_LINES
+    - name: IO_IBER
+      description: IO Interrupt Both Edge Register
+      byte_offset: 0x10
+      fieldset: IO_LINES
+    - name: IO_IEVR
+      description: IO Interrupt Event Register
+      byte_offset: 0x14
+      fieldset: IO_LINES
+    - name: IO_IER
+      description: IO Interrupt Enable Register
+      byte_offset: 0x18
+      fieldset: IO_LINES
+    - name: IO_ISR
+      description: IO Interrupt Status Register
+      byte_offset: 0x1C
+      fieldset: IO_LINES
+
+fieldset/IO_LINES:
+  description: IO Interrupt lines
+  fields:
+  - name: LINE
+    bit_offset: 0
+    bit_size: 1
+    array:
+      len: 32
+      stride: 1
+
+fieldset/DIE_ID:
+  description: Device ID
+  fields:
+  - name: REVISION
+    bit_offset: 0
+    bit_size: 4
+  - name: VERSION
+    bit_offset: 4
+    bit_size: 4
+  - name: PRODUCT
+    bit_offset: 8
+    bit_size: 4
+
+fieldset/JTAG_ID:
+  description: JTAG ID
+  fields:
+  - name: MANUF_ID
+    bit_offset: 1
+    bit_size: 11
+  - name: PART_NUMBER
+    bit_offset: 12
+    bit_size: 16
+  - name: VERSION_NUMBER
+    bit_offset: 28
+    bit_size: 4
+
+fieldset/I2C_FMP_CTRL:
+  description: I2C Fast Mode Plus Control
+  fields:
+  - name: I2C1_PA0_FMP
+    bit_offset: 0
+    bit_size: 1
+  - name: I2C1_PA1_FMP
+    bit_offset: 1
+    bit_size: 1
+  - name: I2C1_PB6_FMP
+    bit_offset: 2
+    bit_size: 1
+  - name: I2C1_PB7_FMP
+    bit_offset: 3
+    bit_size: 1
+  - name: I2C1_PB10_FMP
+    bit_offset: 4
+    bit_size: 1
+  - name: I2C1_PB11_FMP
+    bit_offset: 5
+    bit_size: 1
+  - name: I2C2_PA6_FMP
+    bit_offset: 6
+    bit_size: 1
+  - name: I2C2_PA7_FMP
+    bit_offset: 7
+    bit_size: 1
+  - name: I2C2_PA13_FMP
+    bit_offset: 8
+    bit_size: 1
+  - name: I2C2_PA14_FMP
+    bit_offset: 9
+    bit_size: 1
+
+fieldset/SR1:
+  description: Status Register 1
+  fields:
+  - name: RFIP_BUSY_STATUS
+    bit_offset: 5
+    bit_size: 1

@@ -1,0 +1,927 @@
+block/RCC:
+  description: Reset and clock control
+  items:
+  - name: CR
+    description: CR register
+    byte_offset: 0
+    fieldset: CR
+  - name: ICSCR
+    description: Internal clock sources calibration register
+    byte_offset: 4
+    fieldset: ICSCR
+  - name: CFGR
+    description: Clock configuration register
+    byte_offset: 8
+    fieldset: CFGR
+  - name: CSSWCR
+    description: Clock Security System Watchdog register
+    byte_offset: 12
+    fieldset: CSSWCR
+  - name: KRMR
+    description: KRMR register
+    byte_offset: 16
+    fieldset: KRMR
+  - name: CIER
+    description: Clock interrupt enable register
+    byte_offset: 24
+    fieldset: CIER
+  - name: CIFR
+    description: Clock interrupt flag register
+    byte_offset: 28
+    fieldset: CIFR
+  - name: CSCMDR
+    description: Clock system control register
+    byte_offset: 32
+    fieldset: CSCMDR
+  - name: AHBRSTR
+    description: AHB peripheral reset register
+    byte_offset: 48
+    fieldset: AHBRSTR
+  - name: APB0RSTR
+    description: APB0 peripheral reset register
+    byte_offset: 52
+    fieldset: APB0RSTR
+  - name: APB1RSTR
+    description: APB1 peripheral reset register
+    byte_offset: 56
+    fieldset: APB1RSTR
+  - name: APB2RSTR
+    description: APB2 peripheral reset register
+    byte_offset: 64
+    fieldset: APB2RSTR
+  - name: AHBENR
+    description: AHB peripheral clock enable register
+    byte_offset: 80
+    fieldset: AHBENR
+  - name: APB0ENR
+    description: APB0 peripheral clock enable register
+    byte_offset: 84
+    fieldset: APB0ENR
+  - name: APB1ENR
+    description: APB1 peripheral clock enable register
+    byte_offset: 88
+    fieldset: APB1ENR
+  - name: APB2ENR
+    description: APB2 peripheral clock enable register
+    byte_offset: 96
+    fieldset: APB2ENR
+  - name: DBGR
+    description: Debug register
+    byte_offset: 128
+    fieldset: DBGR
+  - name: CSR
+    description: Control/status register
+    byte_offset: 148
+    fieldset: CSR
+  - name: RFSWHSECR
+    description: RF HSE control register
+    byte_offset: 152
+    fieldset: RFSWHSECR
+  - name: RFHSECR
+    description: RF HSE status register (read-only)
+    byte_offset: 156
+    fieldset: RFHSECR
+  - name: AHBSMENR
+    description: AHB peripheral clock enable during Sleep mode register
+    byte_offset: 160
+    fieldset: AHBSMENR
+  - name: APB0SMENR
+    description: APB0 peripheral clock enable during Sleep mode register
+    byte_offset: 164
+    fieldset: APB0SMENR
+  - name: APB1SMENR
+    description: APB1 peripheral clock enable during Sleep mode register
+    byte_offset: 168
+    fieldset: APB1SMENR
+fieldset/CR:
+  description: Clock control register
+  fields:
+  - name: LSION
+    description: Internal Low Speed RC oscillator enable
+    bit_offset: 2
+    bit_size: 1
+  - name: LSIRDY
+    description: Internal Low Speed RC oscillator ready
+    bit_offset: 3
+    bit_size: 1
+  - name: LSEON
+    description: External Low Speed Clock enable
+    bit_offset: 4
+    bit_size: 1
+  - name: LSERDY
+    description: External Low Speed Clock ready flag
+    bit_offset: 5
+    bit_size: 1
+  - name: LSEBYP
+    description: External Low Speed Clock bypass
+    bit_offset: 6
+    bit_size: 1
+  - name: LOCKDET_NSTOP
+    description: Lock detector Nstop value
+    bit_offset: 7
+    bit_size: 3
+  - name: HSIRDY
+    description: Internal High Speed clock ready flag
+    bit_offset: 10
+    bit_size: 1
+  - name: HSEPLLBUFON
+    description: External High Speed Clock Buffer for PLL RF enable
+    bit_offset: 12
+    bit_size: 1
+  - name: HSIPLLON
+    description: Internal High Speed Clock PLL enable
+    bit_offset: 13
+    bit_size: 1
+  - name: HSIPLLRDY
+    description: Internal High Speed Clock PLL ready flag
+    bit_offset: 14
+    bit_size: 1
+  - name: FMRAT
+    description: Force MRSUBG accurate clock ready status (debug)
+    bit_offset: 15
+    bit_size: 1
+  - name: HSEON
+    description: External High Speed Clock enable
+    bit_offset: 16
+    bit_size: 1
+  - name: HSERDY
+    description: External High Speed Clock ready flag
+    bit_offset: 17
+    bit_size: 1
+fieldset/ICSCR:
+  description: Internal clock sources calibration register
+  fields:
+  - name: LSITRIMEN
+    description: Low Speed oscillator trimming enable
+    bit_offset: 0
+    bit_size: 1
+  - name: LSITRIMOK
+    description: Low Speed oscillator trimming OK (hardware status)
+    bit_offset: 1
+    bit_size: 1
+  - name: LSIBW
+    description: Trimming in test mode (writable only in Test Mode)
+    bit_offset: 2
+    bit_size: 4
+  - name: HSITRIMOFFSET
+    description: High Speed oscillator signed trimming offset
+    bit_offset: 16
+    bit_size: 3
+  - name: HSITRIM
+    description: High Speed Internal clock trimming (read‑only)
+    bit_offset: 24
+    bit_size: 6
+fieldset/CFGR:
+  description: Clock configuration register
+  fields:
+  - name: HSESEL
+    description: Clock source selection request (0=HSI,1=HSE)
+    bit_offset: 1
+    bit_size: 1
+    enum: SW
+  - name: STOPHSI
+    description: Stop HSI clock source request
+    bit_offset: 2
+    bit_size: 1
+  - name: HSESEL_STATUS
+    description: Clock source selection Status
+    bit_offset: 3
+    bit_size: 1
+    enum: SW
+  - name: CLKSYSDIV
+    description: system clock frequency selection request
+    bit_offset: 5
+    bit_size: 3
+    enum: CLKSYSDIV
+  - name: CLKSYSDIV_STATUS
+    description: system clock frequency selection status
+    bit_offset: 8
+    bit_size: 3
+    enum: CLKSYSDIV
+  - name: SMPSDIV
+    description: SMPS clock prescaling factor to generate 4MHz or 8MHz
+    bit_offset: 12
+    bit_size: 1
+    enum: SMPSDIV
+  - name: LPUCLKSEL
+    description: LPUCLKSEL Selection of LPUART clock
+    bit_offset: 13
+    bit_size: 1
+    enum: LPUCLKSEL
+  - name: CLKSLOWSEL
+    description: slow clock source selection
+    bit_offset: 15
+    bit_size: 2
+    enum: CLKSLOWSEL
+  - name: IOBOOSTEN
+    description: IOBOOSTEN IO BOOSTER enable
+    bit_offset: 17
+    bit_size: 1
+  - name: LCOEN
+    description: LCOEN LCO enable on PA10 also in deepstop.
+    bit_offset: 19
+    bit_size: 1
+  - name: SPI3I2SCLKSEL
+    description: SPI3I2SCLKSEL Selection of I2S clock for SPI3 IP.
+    bit_offset: 22
+    bit_size: 2
+    enum: SPI3I2SCLKSEL
+  - name: LCOSEL
+    description: Low speed Configurable Clock Output Selection.
+    bit_offset: 24
+    bit_size: 2
+    enum: LCOSEL
+  - name: MCOSEL
+    description: Main Configurable Clock Output Selection.
+    bit_offset: 26
+    bit_size: 3
+    enum: MCOSEL
+  - name: CCOPRE
+    description: Configurable Clock Output Prescaler.
+    bit_offset: 29
+    bit_size: 3
+    enum: CCOPRE
+fieldset/CSSWCR:
+  description: Clock Security System Watchdog register
+  fields:
+  - name: LSISWTRIMEN
+    description: Low Speed oscillator trimming by SW enable
+    bit_offset: 0
+    bit_size: 1
+  - name: LSISWBW
+    description: Low Speed Internal clock trimming value to set by SW
+    bit_offset: 1
+    bit_size: 4
+  - name: LSEDRV
+    description: Maximum Crystal gm for Low Speed External XO
+    bit_offset: 5
+    bit_size: 2
+    enum: LSEDRV
+  - name: HSISWTRIMEN
+    description: High Speed oscillator trimming by SW enable
+    bit_offset: 23
+    bit_size: 1
+  - name: HSITRIMSW
+    description: High Speed Internal clock trimming value by SW
+    bit_offset: 24
+    bit_size: 6
+fieldset/KRMR:
+  description: KRMR register
+  fields:
+  - name: KRM_EN
+    description: KRM enable (0=disabled,1=enabled)
+    bit_offset: 0
+    bit_size: 1
+  - name: KRM
+    description: SMPS divide ratio (0‑0x0F)
+    bit_offset: 1
+    bit_size: 5
+fieldset/CIER:
+  description: Clock interrupt enable register
+  fields:
+  - name: LSIRDYIE
+    description: LSI ready interrupt enable
+    bit_offset: 0
+    bit_size: 1
+  - name: LSERDYIE
+    description: LSE ready interrupt enable
+    bit_offset: 1
+    bit_size: 1
+  - name: HSIRDYIE
+    description: HSI ready interrupt enable
+    bit_offset: 3
+    bit_size: 1
+  - name: HSERDYIE
+    description: HSE ready interrupt enable
+    bit_offset: 4
+    bit_size: 1
+  - name: HSIPLLRDYIE
+    description: HSI PLL ready interrupt enable
+    bit_offset: 5
+    bit_size: 1
+  - name: HSIPLLUNLOCKDETIE
+    description: HSI PLL unlock detection Interrupt Enable
+    bit_offset: 6
+    bit_size: 1
+  - name: RTCRSTIE
+    description: RTC reset end Interrupt Enable
+    bit_offset: 7
+    bit_size: 1
+  - name: WDGRSTIE
+    description: Watchdog reset end Interrupt Enable
+    bit_offset: 8
+    bit_size: 1
+  - name: LPURSTIE
+    description: LPUART reset end Interrupt Enable
+    bit_offset: 9
+    bit_size: 1
+  - name: LCDRSTIE
+    description: LCD reset end Interrupt Enable
+    bit_offset: 10
+    bit_size: 1
+  - name: LCSCRSTIE
+    description: LCSC reset release interrupt enable
+    bit_offset: 13
+    bit_size: 1
+fieldset/CIFR:
+  description: Clock interrupt flag register
+  fields:
+  - name: LSIRDYIF
+    description: LSI ready interrupt flag
+    bit_offset: 0
+    bit_size: 1
+  - name: LSERDYIF
+    description: LSE ready interrupt flag
+    bit_offset: 1
+    bit_size: 1
+  - name: HSIRDYIF
+    description: HSI ready interrupt flag
+    bit_offset: 3
+    bit_size: 1
+  - name: HSERDYIF
+    description: HSE ready interrupt flag
+    bit_offset: 4
+    bit_size: 1
+  - name: HSIPLLRDYIF
+    description: HSI PLL ready interrupt flag
+    bit_offset: 5
+    bit_size: 1
+  - name: HSIPLLUNLOCKDETIF
+    description: HSI PLL unlock detection flag
+    bit_offset: 6
+    bit_size: 1
+  - name: RTCRSTIF
+    description: RTC reset end interrupt flag
+    bit_offset: 7
+    bit_size: 1
+  - name: WDGRSTIF
+    description: Watchdog reset end interrupt flag
+    bit_offset: 8
+    bit_size: 1
+  - name: LPURSTIF
+    description: LPUART reset end interrupt flag
+    bit_offset: 9
+    bit_size: 1
+  - name: LCDRSTIF
+    description: LCD reset end interrupt flag
+    bit_offset: 10
+    bit_size: 1
+  - name: LCSCRSTIF
+    description: LCSC reset end interrupt flag
+    bit_offset: 13
+    bit_size: 1
+fieldset/CSCMDR:
+  description: Clock system control register
+  fields:
+  - name: REQUEST
+    description: Request for system clock switching
+    bit_offset: 0
+    bit_size: 1
+  - name: CLKSYSDIV_REQ
+    description: system clock frequency selection request
+    bit_offset: 1
+    bit_size: 3
+    enum: CLKSYSDIV
+  - name: STATUS
+    description: Status of clock switch sequence
+    bit_offset: 4
+    bit_size: 2
+  - name: EOFSEQ_IE
+    description: End of sequence Interrupt Enable
+    bit_offset: 6
+    bit_size: 1
+  - name: EOFSEQ_IRQ
+    description: End of Sequence flag
+    bit_offset: 7
+    bit_size: 1
+fieldset/AHBRSTR:
+  description: AHB peripheral reset register
+  fields:
+  - name: DMARST
+    description: DMA and DMUX reset
+    bit_offset: 0
+    bit_size: 1
+  - name: GPIOARST
+    description: GPIOA reset
+    bit_offset: 2
+    bit_size: 1
+  - name: GPIOBRST
+    description: GPIOB reset
+    bit_offset: 3
+    bit_size: 1
+  - name: CRCRST
+    description: CRC reset
+    bit_offset: 12
+    bit_size: 1
+  - name: RNGRST
+    description: RNG reset
+    bit_offset: 18
+    bit_size: 1
+  - name: AESRST
+    description: AES reset
+    bit_offset: 20
+    bit_size: 1
+fieldset/APB0RSTR:
+  description: APB0 peripheral reset register
+  fields:
+  - name: TIM2RST
+    description: TIM2 reset
+    bit_offset: 0
+    bit_size: 1
+  - name: TIM16RST
+    description: TIM16 reset
+    bit_offset: 1
+    bit_size: 1
+  - name: SYSCFGRST
+    description: SYSCFG reset
+    bit_offset: 8
+    bit_size: 1
+  - name: LCDCRST
+    description: LCD controller reset
+    bit_offset: 9
+    bit_size: 1
+  - name: COMPRST
+    description: COMP reset
+    bit_offset: 10
+    bit_size: 1
+  - name: DACRST
+    description: DAC reset
+    bit_offset: 11
+    bit_size: 1
+  - name: RTCRST
+    description: RTC reset
+    bit_offset: 12
+    bit_size: 1
+  - name: LCSCRST
+    description: LCSC reset
+    bit_offset: 13
+    bit_size: 1
+  - name: WDGRST
+    description: Watchdog reset
+    bit_offset: 14
+    bit_size: 1
+  - name: DBGMCURST
+    description: DBGMCU reset
+    bit_offset: 15
+    bit_size: 1
+fieldset/APB1RSTR:
+  description: APB1 peripheral reset register
+  fields:
+  - name: SPI1RST
+    description: SPI1 reset
+    bit_offset: 0
+    bit_size: 1
+  - name: ADCRST
+    description: ADC reset for Aux-ADC IP
+    bit_offset: 4
+    bit_size: 1
+  - name: LPUARTRST
+    description: LPUART reset
+    bit_offset: 8
+    bit_size: 1
+  - name: USARTRST
+    description: USART reset
+    bit_offset: 10
+    bit_size: 1
+  - name: SPI3RST
+    description: SPI3 reset
+    bit_offset: 14
+    bit_size: 1
+  - name: I2C1RST
+    description: I2C1 reset
+    bit_offset: 21
+    bit_size: 1
+  - name: I2C2RST
+    description: I2C2 reset
+    bit_offset: 23
+    bit_size: 1
+fieldset/APB2RSTR:
+  description: APB2 peripheral reset register
+  fields:
+  - name: MRSUBGRST
+    description: Radio MRSUBG reset
+    bit_offset: 0
+    bit_size: 1
+  - name: LPAWURRST
+    description: Bubble reset
+    bit_offset: 3
+    bit_size: 1
+fieldset/AHBENR:
+  description: AHB peripheral clock enable register
+  fields:
+  - name: DMAEN
+    description: DMA and DMUX enable
+    bit_offset: 0
+    bit_size: 1
+  - name: GPIOAEN
+    description: GPIOA enable. It must be enabled by default
+    bit_offset: 2
+    bit_size: 1
+  - name: GPIOBEN
+    description: GPIOB enable. It must be enabled by default
+    bit_offset: 3
+    bit_size: 1
+  - name: CRCEN
+    description: CRC enable
+    bit_offset: 12
+    bit_size: 1
+  - name: RNGEN
+    description: RNG clock enable
+    bit_offset: 18
+    bit_size: 1
+  - name: AESEN
+    description: AES clock enable
+    bit_offset: 20
+    bit_size: 1
+fieldset/APB0ENR:
+  description: APB0 peripheral clock enable register
+  fields:
+  - name: TIM2EN
+    description: TIM2 advanced timer clock enable
+    bit_offset: 0
+    bit_size: 1
+  - name: TIM16EN
+    description: TIM16 advanced timer clock enable
+    bit_offset: 1
+    bit_size: 1
+  - name: SYSCFGEN
+    description: SYSTEM CONFIG clock enable
+    bit_offset: 8
+    bit_size: 1
+  - name: LCDEN
+    description: LCD clock enable
+    bit_offset: 9
+    bit_size: 1
+  - name: COMPEN
+    description: COMP clock enable
+    bit_offset: 10
+    bit_size: 1
+  - name: DACEN
+    description: DAC clock enable
+    bit_offset: 11
+    bit_size: 1
+  - name: RTCEN
+    description: RTC clock enable
+    bit_offset: 12
+    bit_size: 1
+  - name: LCSCEN
+    description: LCSC clock enable
+    bit_offset: 13
+    bit_size: 1
+  - name: WDGEN
+    description: Watchdog clock enable
+    bit_offset: 14
+    bit_size: 1
+  - name: DBGMCUEN
+    description: Debug MCU clock enable
+    bit_offset: 15
+    bit_size: 1
+fieldset/APB1ENR:
+  description: APB1 peripheral clock enable register
+  fields:
+  - name: SPI1EN
+    description: SPI1 clock enable
+    bit_offset: 0
+    bit_size: 1
+  - name: ADCDIGEN
+    description: AUXADC digital clock enable
+    bit_offset: 4
+    bit_size: 1
+  - name: ADCANAEN
+    description: AUXADC analog clock enable
+    bit_offset: 5
+    bit_size: 1
+  - name: LPUARTEN
+    description: LPUART clock enable
+    bit_offset: 8
+    bit_size: 1
+  - name: USARTEN
+    description: USART clock enable
+    bit_offset: 10
+    bit_size: 1
+  - name: SPI3EN
+    description: SPI3 clock enable
+    bit_offset: 14
+    bit_size: 1
+  - name: I2C1EN
+    description: I2C1 clock enable
+    bit_offset: 21
+    bit_size: 1
+  - name: I2C2EN
+    description: I2C2 clock enable
+    bit_offset: 23
+    bit_size: 1
+fieldset/APB2ENR:
+  description: APB2 peripheral clock enable register
+  fields:
+  - name: MRSUBGEN
+    description: MRSUBG clock enable
+    bit_offset: 0
+    bit_size: 1
+  - name: LPAWUREN
+    description: Bubble clock enable
+    bit_offset: 3
+    bit_size: 1
+fieldset/DBGR:
+  description: Debug register
+  fields:
+  - name: DBGHSIOFF
+    description: HSI forced off (debug)
+    bit_offset: 19
+    bit_size: 1
+  - name: DBGBYPHSI
+    description: HSI bypassed by HSE (debug)
+    bit_offset: 20
+    bit_size: 1
+  - name: DBGXOEXT
+    description: HSE bypassed by external clock (debug)
+    bit_offset: 21
+    bit_size: 1
+  - name: FORCEXO48MREADY
+    description: Force XO48M ready input (debug)
+    bit_offset: 22
+    bit_size: 1
+fieldset/CSR:
+  description: Control/status register
+  fields:
+  - name: RMVF
+    description: Remove reset flag
+    bit_offset: 23
+    bit_size: 1
+  - name: PADRSTF
+    description: SYSTEM reset flag
+    bit_offset: 26
+    bit_size: 1
+  - name: PORRSTF
+    description: POWER reset flag
+    bit_offset: 27
+    bit_size: 1
+  - name: SFTRSTF
+    description: Software reset flag
+    bit_offset: 28
+    bit_size: 1
+  - name: WDGRSTF
+    description: Watchdog reset flag
+    bit_offset: 29
+    bit_size: 1
+  - name: LOCKUPRSTF
+    description: LOCK UP reset flag from CM0
+    bit_offset: 30
+    bit_size: 1
+fieldset/RFSWHSECR:
+  description: RF HSE control register
+  fields:
+  - name: GMC
+    description: High speed external XO current control
+    bit_offset: 0
+    bit_size: 7
+  - name: SWXOTUNEEN
+    description: RF-HSE capacitor bank tuning by SW enable
+    bit_offset: 7
+    bit_size: 1
+  - name: SWXOTUNE
+    description: RF-HSE capacitor bank tuning value by SW
+    bit_offset: 8
+    bit_size: 6
+  - name: ISTARTUP
+    description: RF-HSE Startup current
+    bit_offset: 14
+    bit_size: 2
+  - name: AMPLTHRESH
+    description: RF-HSE Amplitude Control threshold
+    bit_offset: 16
+    bit_size: 3
+fieldset/RFHSECR:
+  description: RF HSE status register (read-only)
+  fields:
+  - name: XOTUNE
+    description: RF-HSE capacitor bank tuning
+    bit_offset: 0
+    bit_size: 6
+  - name: AMPLREADY
+    description: RF-HSE Amplitude Control Ready output
+    bit_offset: 6
+    bit_size: 1
+fieldset/AHBSMENR:
+  description: AHB peripheral clock enable during Sleep mode register
+  fields:
+  - name: DMASMEN
+    description: DMA clock enable during Sleep mode bit
+    bit_offset: 0
+    bit_size: 1
+  - name: FLASHSMEN
+    description: Flash clocks enable during Flash Sleep PD and CPU Sleep mode bit
+    bit_offset: 1
+    bit_size: 1
+  - name: GPIOASMEN
+    description: GPIOA clock enable during Sleep mode bit
+    bit_offset: 2
+    bit_size: 1
+  - name: GPIOBSMEN
+    description: GPIOB clock enable during Sleep mode bit
+    bit_offset: 3
+    bit_size: 1
+  - name: SRAM0SMEN
+    description: SRAM0 clock enable during Sleep mode bit
+    bit_offset: 9
+    bit_size: 1
+  - name: SRAM1SMEN
+    description: SRAM1 clock enable during Sleep mode bit
+    bit_offset: 10
+    bit_size: 1
+  - name: CRCSMEN
+    description: CRC clock enable during Sleep mode bit
+    bit_offset: 12
+    bit_size: 1
+  - name: RNGSMEN
+    description: RNG bus clock enable during Sleep mode bit
+    bit_offset: 18
+    bit_size: 1
+  - name: AESSMEN
+    description: AES bus clock enable during Sleep mode bit
+    bit_offset: 20
+    bit_size: 1
+fieldset/APB0SMENR:
+  description: APB0 peripheral clock enable during Sleep mode register
+  fields:
+  - name: TIM2SMEN
+    description: TIM2 clock enable during Sleep mode
+    bit_offset: 0
+    bit_size: 1
+  - name: TIM16SMEN
+    description: TIM16 clock enable during Sleep mode
+    bit_offset: 1
+    bit_size: 1
+  - name: SYSCFGSMEN
+    description: SYSTEM CONFIG clock enable during Sleep mode
+    bit_offset: 8
+    bit_size: 1
+  - name: LCDCSMEN
+    description: LCD clock enable during Sleep mode
+    bit_offset: 9
+    bit_size: 1
+  - name: COMPSMEN
+    description: COMP clock enable during Sleep mode
+    bit_offset: 10
+    bit_size: 1
+  - name: DACSMEN
+    description: DAC clock enable during Sleep mode
+    bit_offset: 11
+    bit_size: 1
+  - name: RTCSMEN
+    description: RTC clock enable during Sleep mode
+    bit_offset: 12
+    bit_size: 1
+  - name: LCSCSMEN
+    description: LCSC clock enable during Sleep mode
+    bit_offset: 13
+    bit_size: 1
+  - name: WDGSMEN
+    description: Watchdog clock enable during Sleep mode
+    bit_offset: 14
+    bit_size: 1
+  - name: DBGMCUSMEN
+    description: Debug MCU clock enable during Sleep mode
+    bit_offset: 15
+    bit_size: 1
+fieldset/APB1SMENR:
+  description: APB1 peripheral clock enable during Sleep mode register
+  fields:
+  - name: SPI1SMEN
+    description: SPI1 clock enable during Sleep mode
+    bit_offset: 0
+    bit_size: 1
+  - name: ADCDIGSMEN
+    description: AUXADC digital clock enable during Sleep mode
+    bit_offset: 4
+    bit_size: 1
+  - name: LPUARTSMEN
+    description: LPUART clock enable during Sleep mode
+    bit_offset: 8
+    bit_size: 1
+  - name: USARTSMEN
+    description: USART clock enable during Sleep mode
+    bit_offset: 10
+    bit_size: 1
+  - name: SPI3SMEN
+    description: SPI3 clock enable during Sleep mode
+    bit_offset: 14
+    bit_size: 1
+  - name: I2C1SMEN
+    description: I2C1 clock enable during Sleep mode
+    bit_offset: 21
+    bit_size: 1
+  - name: I2C2SMEN
+    description: I2C2 clock enable during Sleep mode
+    bit_offset: 23
+    bit_size: 1
+enum/CLKSYSDIV:
+  bit_size: 3
+  variants:
+  - name: Div1
+    value: 0
+  - name: Div2
+    value: 1
+  - name: Div4
+    value: 2
+  - name: Div8
+    value: 3
+  - name: Div16
+    value: 4
+  - name: Div32
+    value: 5
+  - name: Div64
+    value: 6
+enum/SMPSDIV:
+  bit_size: 1
+  variants:
+  - name: Div1
+    value: 0
+  - name: Div2
+    value: 1
+enum/LPUCLKSEL:
+  bit_size: 1
+  variants:
+  - name: PCLK
+    value: 0
+  - name: LSE
+    value: 1
+enum/CLKSLOWSEL:
+  bit_size: 2
+  variants:
+  - name: Default
+    value: 0
+  - name: LSE
+    value: 1
+  - name: LSI
+    value: 2
+  - name: HSI_Div2048
+    value: 3
+enum/SPI3I2SCLKSEL:
+  bit_size: 2
+  variants:
+  - name: PCLK_32M
+    value: 0
+  - name: PCLK_16M
+    value: 1
+  - name: SYSCLK
+    value: 2
+enum/LCOSEL:
+  bit_size: 2
+  variants:
+  - name: Disabled
+    value: 0
+  - name: LSI
+    value: 2
+  - name: LSE
+    value: 3
+enum/MCOSEL:
+  bit_size: 3
+  variants:
+  - name: NoClock
+    value: 0
+  - name: SYSCLK
+    value: 1
+  - name: HSI
+    value: 3
+  - name: HSE
+    value: 4
+  - name: HSI_Div2048
+    value: 5
+  - name: SMPS
+    value: 6
+  - name: ADC
+    value: 7
+enum/CCOPRE:
+  bit_size: 3
+  variants:
+  - name: Div1
+    value: 0
+  - name: Div2
+    value: 1
+  - name: Div4
+    value: 2
+  - name: Div8
+    value: 3
+  - name: Div16
+    value: 4
+  - name: Div32
+    value: 5
+enum/SW:
+  bit_size: 1
+  variants:
+  - name: HSI
+    value: 0
+  - name: HSE
+    value: 1
+enum/LSEDRV:
+  bit_size: 2
+  variants:
+  - name: Low
+    value: 0
+  - name: MediumLow
+    value: 1
+  - name: MediumHigh
+    value: 2
+  - name: High
+    value: 3

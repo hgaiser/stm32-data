@@ -1,0 +1,217 @@
+block/FLASH:
+  description: Flash Controller
+  items:
+    - name: COMMAND
+      description: Command Register
+      byte_offset: 0x00
+      fieldset: COMMAND
+    - name: CONFIG
+      description: Configuration Register
+      byte_offset: 0x04
+      fieldset: CONFIG
+    - name: IRQSTAT
+      description: Interrupt Status Register
+      byte_offset: 0x08
+      fieldset: IRQSTAT
+    - name: IRQMASK
+      description: Interrupt Mask Register
+      byte_offset: 0x0C
+      fieldset: IRQMASK
+    - name: IRQRAW
+      description: Raw Interrupt Status Register
+      byte_offset: 0x10
+      fieldset: IRQRAW
+    - name: SIZE
+      description: Size Register
+      byte_offset: 0x14
+      fieldset: SIZE
+    - name: ADDRESS
+      description: Address Register
+      byte_offset: 0x18
+      fieldset: ADDRESS
+    - name: LFSRVAL
+      description: LFSR Value Register
+      byte_offset: 0x24
+      fieldset: LFSRVAL
+    - name: PAGEPROT0
+      description: Page Protection Register 0
+      byte_offset: 0x34
+      fieldset: PAGEPROT0
+    - name: DATA
+      description: Data Register
+      byte_offset: 0x40
+      array:
+        len: 4
+        stride: 4
+      fieldset: DATA
+
+fieldset/COMMAND:
+  description: Command Register
+  fields:
+  - name: COMMAND
+    bit_offset: 0
+    bit_size: 8
+    enum: COMMAND
+
+fieldset/CONFIG:
+  description: Configuration Register
+  fields:
+  - name: REMAP
+    bit_offset: 1
+    bit_size: 1
+  - name: DIS_GROUP_WRITE
+    bit_offset: 2
+    bit_size: 1
+  - name: WAIT_STATE
+    bit_offset: 4
+    bit_size: 2
+  - name: SLEEP_SM
+    bit_offset: 6
+    bit_size: 1
+
+fieldset/IRQSTAT:
+  description: Interrupt Status Register
+  fields:
+  - name: CMDDONE_MIS
+    bit_offset: 0
+    bit_size: 1
+  - name: CMDSTART_MIS
+    bit_offset: 1
+    bit_size: 1
+  - name: CMDBUSYERR_MIS
+    bit_offset: 2
+    bit_size: 1
+  - name: ILLCMD_MIS
+    bit_offset: 3
+    bit_size: 1
+  - name: READOK_MIS
+    bit_offset: 4
+    bit_size: 1
+  - name: FNREADY_MIS
+    bit_offset: 5
+    bit_size: 1
+
+fieldset/IRQMASK:
+  description: Interrupt Mask Register
+  fields:
+  - name: CMDDONEM
+    bit_offset: 0
+    bit_size: 1
+  - name: CMDSTARTM
+    bit_offset: 1
+    bit_size: 1
+  - name: CMDBUSYERRM
+    bit_offset: 2
+    bit_size: 1
+  - name: ILLCMDM
+    bit_offset: 3
+    bit_size: 1
+  - name: READOKM
+    bit_offset: 4
+    bit_size: 1
+  - name: FNREADYM
+    bit_offset: 5
+    bit_size: 1
+
+fieldset/IRQRAW:
+  description: Raw Interrupt Status Register
+  fields:
+  - name: CMDDONE_RIS
+    bit_offset: 0
+    bit_size: 1
+  - name: CMDSTART_RIS
+    bit_offset: 1
+    bit_size: 1
+  - name: CMDBUSYERR_RIS
+    bit_offset: 2
+    bit_size: 1
+  - name: ILLCMD_RIS
+    bit_offset: 3
+    bit_size: 1
+  - name: READOK_RIS
+    bit_offset: 4
+    bit_size: 1
+  - name: CMDSLEEPERR_RIS
+    bit_offset: 5
+    bit_size: 1
+
+fieldset/SIZE:
+  description: Size Register
+  fields:
+  - name: FLASH_SIZE
+    bit_offset: 0
+    bit_size: 17
+  - name: RAM_SIZE
+    bit_offset: 17
+    bit_size: 1
+  - name: FLASH_SECURE
+    bit_offset: 19
+    bit_size: 1
+  - name: JTAG_DISABLE
+    bit_offset: 20
+    bit_size: 1
+  - name: PACKAGE_SIZE
+    bit_offset: 21
+    bit_size: 2
+
+fieldset/ADDRESS:
+  description: Address Register
+  fields:
+  - name: YADDR
+    bit_offset: 0
+    bit_size: 6
+  - name: XADDR
+    bit_offset: 6
+    bit_size: 10
+
+fieldset/LFSRVAL:
+  description: LFSR Value Register
+  fields:
+  - name: LFSRVAL
+    bit_offset: 0
+    bit_size: 32
+
+fieldset/PAGEPROT0:
+  description: Page Protection Register 0
+  fields:
+  - name: SEGSIZE0
+    bit_offset: 0
+    bit_size: 7
+  - name: SEGOFFSET0
+    bit_offset: 8
+    bit_size: 7
+  - name: SEGSIZE1
+    bit_offset: 16
+    bit_size: 7
+  - name: SEGOFFSET1
+    bit_offset: 24
+    bit_size: 7
+
+fieldset/DATA:
+  description: Data Register
+  fields:
+  - name: DATA
+    bit_offset: 0
+    bit_size: 32
+
+enum/COMMAND:
+  bit_size: 8
+  variants:
+    - name: ERASE
+      value: 0x11
+    - name: MASSERASE
+      value: 0x22
+    - name: WRITE
+      value: 0x33
+    - name: MASSREAD
+      value: 0x55
+    - name: SLEEP
+      value: 0xAA
+    - name: WAKEUP
+      value: 0xBB
+    - name: BURSTWRITE
+      value: 0xCC
+    - name: OTPWRITE
+      value: 0xEE
+    - name: KEYWRITE
+      value: 0xFF

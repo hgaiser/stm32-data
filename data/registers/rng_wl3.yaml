@@ -1,0 +1,70 @@
+block/RNG:
+  description: Random number generator
+  items:
+  - name: CR
+    description: Control register
+    byte_offset: 0
+    fieldset: CR
+  - name: SR
+    description: Status register
+    byte_offset: 4
+    fieldset: SR
+  - name: VAL
+    description: Random value register
+    byte_offset: 8
+    fieldset: VAL
+  - name: TCR
+    description: Test control register
+    byte_offset: 128
+    fieldset: TCR
+  - name: ITIP
+    description: Integration test input register
+    byte_offset: 132
+    fieldset: ITIP
+fieldset/CR:
+  description: Control register
+  fields:
+  - name: RNG_DIS
+    description: RNG Disable bit
+    bit_offset: 2
+    bit_size: 1
+  - name: TST_CLK
+    description: RNG Test Clock bit
+    bit_offset: 3
+    bit_size: 1
+fieldset/SR:
+  description: Status register
+  fields:
+  - name: RNGRDY
+    description: New Random Value Ready
+    bit_offset: 0
+    bit_size: 1
+  - name: REVCLK
+    description: RNGCLK Clock Reveal bit
+    bit_offset: 1
+    bit_size: 1
+  - name: FAULT
+    description: Fault Reveal bit
+    bit_offset: 2
+    bit_size: 1
+fieldset/VAL:
+  description: Random value register
+  fields:
+  - name: RANDOM_VALUE
+    description: Random Value
+    bit_offset: 0
+    bit_size: 16
+fieldset/TCR:
+  description: Test control register
+  fields:
+  - name: TCR
+    description: Test-control register
+    bit_offset: 0
+    bit_size: 1
+fieldset/ITIP:
+  description: Integration test input register
+  fields:
+  - name: ITIP
+    description: Integration-test input register
+    bit_offset: 0
+    bit_size: 1

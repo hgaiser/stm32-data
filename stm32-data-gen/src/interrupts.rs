@@ -243,7 +243,7 @@ impl ChipInterrupts {
                 interrupt_signals.insert(("DMAMUX2".to_string(), "OVR".to_string()));
             } else if flags.contains(&"DMAMUX") {
                 panic!("should've been handled above");
-            } else if flags.contains(&"EXTI") {
+            } else if flags.contains(&"EXTI") || flags.contains(&"EXTI_GLOBAL") {
                 for signal in parts[2].split(',') {
                     interrupt_signals.insert(("EXTI".to_string(), signal.to_string()));
                 }
@@ -513,6 +513,7 @@ fn valid_signals(peri: &str, chip_name: &str) -> Vec<String> {
 
     // Fallback to the general signal map
     const IRQ_SIGNALS_MAP: &[(&str, &[&str])] = &[
+        ("LCSC", &["LC", "ACTIVITY"]),
         ("CAN", &["TX", "RX0", "RX1", "SCE"]),
         ("FDCAN", &["IT0", "IT1", "CAL"]),
         ("I2C", &["ER", "EV"]),
